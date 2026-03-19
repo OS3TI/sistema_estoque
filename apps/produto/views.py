@@ -31,7 +31,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
 
         return queryset
 
-    @action(detail=False, methods=["get"])
+    @action(detail=False, methods=["get"], url_path="dashboard")
     def dashboard(self, request):
         produtos = Produto.objects.all()
         total_produtos = produtos.count()
